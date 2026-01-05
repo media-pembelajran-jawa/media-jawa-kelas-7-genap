@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Bahasa Jawa</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e67e22;
+            --light: #ecf0f1;
+            --success: #2ecc71;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .info-header { margin-bottom: 10px; }
+        .info-header h1 { margin: 0; font-size: 1.5rem; }
+        .info-header p { margin: 5px 0 0; font-size: 0.9rem; opacity: 0.8; }
+
+        nav {
+            background: #34495e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: white;
+            font-weight: bold;
+        }
+
+        .nav-links li:hover, .nav-links li.active {
+            background: var(--secondary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 15px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 2px 0;
+            transition: 0.4s;
+        }
+
+        /* --- Content Sections --- */
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            min-height: 400px;
+        }
+
+        section { display: none; animation: fadeIn 0.5s ease; }
+        section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Mood Selector --- */
+        .mood-container {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 15px;
+        }
+
+        .mood-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .mood-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: white;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .mood-btn:hover { transform: scale(1.1); }
+        .mood-btn.selected {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        #mood-message {
+            margin-top: 20px;
+            font-style: italic;
+            color: var(--primary);
+            min-height: 24px;
+        }
+
+        /* --- Accordion --- */
+        .accordion {
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .acc-header {
+            background: #eee;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .acc-content {
+            padding: 0 15px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            background: #fff;
+        }
+
+        .acc-content.open {
+            padding: 15px;
+            max-height: 1000px;
+        }
+
+        /* --- Tables & Iframe --- */
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        table, th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #f2f2f2; }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; margin: 20px 0; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 8px; }
+
+        /* --- Responsive Mobile --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #2c3e50;
+            }
+            .nav-links.show { display: flex; }
+            .hamburger { display: flex; }
+            .nav-links li { text-align: center; border-bottom: 1px solid #3e5871; }
+            .mood-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="info-header">
+        <h1>RPP DAN MODUL AJAR</h1>
+        <p>BAHASA JAWA KELAS 7 SMP | Guru: AHMAD MUZAYYIN</p>
+    </div>
+    <nav>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li class="active" onclick="showSection('beranda')">Beranda</li>
+            <li onclick="showSection('pendahuluan')">Pendahuluan</li>
+            <li onclick="showSection('materi')">Materi</li>
+            <li onclick="showSection('eksplorasi')">Eksplorasi</li>
+            <li onclick="showSection('kuis')">Kuis</li>
+            <li onclick="showSection('tugas')">Tugas</li>
+            <li onclick="showSection('penutup')">Penutup</li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <section id="beranda" class="active">
+        <h2>Sugeng Rawuh ing Media Sinau Basa Jawa</h2>
+        <p>Selamat datang di modul digital interaktif Bahasa Jawa untuk Kelas 7. Di sini, kita akan bersama-sama mendalami kekayaan budaya melalui Teks Piwulang Serat Wulangreh dan mengasah keterampilan menulis menggunakan Aksara Jawa. Mari belajar dengan semangat dan hati yang senang!</p>
+        
+        <div class="mood-container">
+            <h3>Pripun kabaripun dinten niki? (Apa kabarmu hari ini?)</h3>
+            <div class="mood-buttons">
+                <button class="mood-btn" onclick="setMood('sedih', this)">😢 Sedih</button>
+                <button class="mood-btn" onclick="setMood('biasa', this)">😐 Biasa Saja</button>
+                <button class="mood-btn" onclick="setMood('senang', this)">😊 Senang</button>
+            </div>
+            <div id="mood-message"></div>
+        </div>
+    </section>
+
+    <section id="pendahuluan">
+        <h2>Pendahuluan</h2>
+        <div style="background: var(--light); padding: 15px; border-left: 5px solid var(--secondary); margin-bottom: 20px;">
+            <h4>Tujuan Pembelajaran:</h4>
+            <ul>
+                <li>Siswa dapat mengidentifikasi struktur dan pesan moral dalam Serat Wulangreh.</li>
+                <li>Siswa mampu membaca dan menulis kalimat sederhana menggunakan Aksara Jawa beserta sandhangannya.</li>
+            </ul>
+        </div>
+        <h3>Apersepsi</h3>
+        <p>Apa kowe tau krungu tembang "Gambuh"? Tembang iki dudu mung lagu biasa, nanging isine pitutur luhur kanggo urip rukun. Semono uga Aksara Jawa, iku tinggalan budaya sing kudu kita lestarekake supaya kita ora kelangan jati diri minangka wong Jawa. Ayo kita wiwiti sinau kanthi bungah!</p>
+    </section>
+
+    <section id="materi">
+        <h2>Materi Pembelajaran</h2>
+        
+        <div class="accordion">
+            <div class="acc-header" onclick="toggleAcc(this)">Teks Piwulang (Serat Wulangreh) <span>+</span></div>
+            <div class="acc-content">
+                <p>Biasane njupuk saka tembang macapat. Kanggo kelas 7, tembang sing asring disinaoni yaiku <strong>Tembang Gambuh utawa Pangkur</strong>.</p>
+                <p><strong>Isi Materi:</strong> Paugeran tembang (guru gatra, guru wilangan, guru lagu) lan njupuk piwulang luhur utawa amanat sing ana ing sajroning tembang.</p>
+                <p><strong>Tujuan:</strong> Siswa bisa nembangake lan mahami filosofi urip sing ana ing tembang kasebut.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <div class="acc-header" onclick="toggleAcc(this)">Aksara Jawa (Sandhangan lan Pasangan) <span>+</span></div>
+            <div class="acc-content">
+                <p>Nglanjutake materi semester siji, ing semester genap fokus marang nulis ukara sing luwih kompleks.</p>
+                <p><strong>Isi Materi:</strong> Review Aksara Legena, Sandhangan (swara, panyigeg wanda, wyanjana), lan mulai nyinaoni Pasangan (kanggo nulis aksara mati ing tengah tembung).</p>
+                <p><strong>Tujuan:</strong> Siswa trampil maca lan nulis ukara prasaja nganggo Aksara Jawa.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="eksplorasi">
+        <h2>Eksplorasi Materi</h2>
+        
+        <h3>1. Apa iku Serat Wulangreh?</h3>
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/fY-zp9rGoMQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <h3>2. Mengenal Tembang Gambuh</h3>
+        <p>Ing Serat Wulangreh, pupuh Gambuh kalebu sing paling populer. <strong>Paugeran (Aturan) Tembang Gambuh:</strong></p>
+        <table>
+            <tr><th>Gatra</th><th>Guru Wilangan</th><th>Guru Lagu</th></tr>
+            <tr><td>1</td><td>7</td><td>u</td></tr>
+            <tr><td>2</td><td>10</td><td>u</td></tr>
+            <tr><td>3</td><td>12</td><td>i</td></tr>
+            <tr><td>4</td><td>8</td><td>u</td></tr>
+            <tr><td>5</td><td>8</td><td>o</td></tr>
+        </table>
+        <p><em>Watak:</em> Wanuh, akrab, grapyak. Cocog kanggo menehi pitutur.</p>
+
+        <h3>3. Sandhangan Aksara Jawa</h3>
+        <p>Sandhangan digunakake kanggo ngowahi swara vokal:</p>
+        <ul>
+            <li><strong>Wulu ( ꦶ ):</strong> Swara i</li>
+            <li><strong>Suku ( ꦸ ):</strong> Swara u</li>
+            <li><strong>Pepet ( ꦼ ):</strong> Swara e (sega)</li>
+            <li><strong>Taling ( ꦽ ):</strong> Swara é (sate)</li>
+            <li><strong>Taling Tarung ( ꦺꦻ ):</strong> Swara o</li>
+        </ul>
+
+        <h3>4. Pasangan Aksara Jawa</h3>
+        <p>Pasangan digunakake kanggo mateni aksara konsonan ing tengah tembung. Yen ana aksara mati ing tengah, aksara sabanjure kudu ditulis nganggo wujud pasangane.</p>
+    </section>
+
+    <section id="kuis">
+        <h2>Kuis Interaktif</h2>
+        <div style="background: #fff3e0; padding: 20px; border-radius: 10px;">
+            <h4>Soal 1: Serat Wulangreh</h4>
+            <p>Pira cacahe guru gatra ing tembang Gambuh?</p>
+            <input type="radio" name="q1"> 4 Gatra <br>
+            <input type="radio" name="q1"> 5 Gatra (Bener) <br>
+            <input type="radio" name="q1"> 7 Gatra <br>
+
+            <h4>Soal 2: Aksara Jawa</h4>
+            <p>Sandhangan sing digunakake kanggo muni "i" diarani...</p>
+            <input type="radio" name="q2"> Suku <br>
+            <input type="radio" name="q2"> Wulu (Bener) <br>
+            <input type="radio" name="q2"> Layar <br>
+            <br>
+            <button onclick="alert('Matur nuwun wis nggarap kuis!')" style="padding: 10px 20px; background: var(--success); color: white; border: none; border-radius: 5px; cursor: pointer;">Kirim Jawaban</button>
+        </div>
+    </section>
+
+    <section id="tugas">
+        <h2>Tugas Mandiri</h2>
+        <div style="border: 2px dashed var(--secondary); padding: 20px;">
+            <h3>Tugas 1: Analisis Serat Wulangreh</h3>
+            <p>Goleka siji pada (bait) tembang Gambuh saka Serat Wulangreh, banjur tulisen piwulang luhur (amanat) apa sing bisa kok jupuk saka tembang kasebut!</p>
+            
+            <h3>Tugas 2: Gladhen Aksara Jawa</h3>
+            <p>Tulisen ukara ing ngisor iki nganggo Aksara Jawa ing buku tugasmu:</p>
+            <ol>
+                <li>Sapi siji</li>
+                <li>Mangan nanas</li>
+                <li>Tuku buku</li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="penutup">
+        <h2>Penutup</h2>
+        <p><strong>Rangkuman:</strong> Kita wis sinau ngenani Serat Wulangreh utamane Tembang Gambuh sing ngemot pitutur luhur babagan kekancan lan urip rukun. Kita uga wis nyinaoni carane nggunakake sandhangan lan pasangan ing Aksara Jawa kanggo nulis ukara sing bener. Muga-muga materi iki migunani kanggo awake dhewe lan lestari budayane.</p>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <h3>Refleksi Pembelajaran</h3>
+            <p>Mangga isi formulir refleksi ing ngisor iki:</p>
+            <div style="background: #eee; height: 150px; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
+                <p>[ Link/Embed Google Form ing kene ]</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    // Navigasi Section
+    function showSection(sectionId) {
+        // Sembunyikan semua section
+        const sections = document.querySelectorAll('section');
+        sections.forEach(s => s.classList.remove('active'));
+
+        // Tampilkan section yang dipilih
+        document.getElementById(sectionId).classList.add('active');
+
+        // Update status aktif di menu
+        const navLinks = document.querySelectorAll('.nav-links li');
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if(link.innerText.toLowerCase() === sectionId) {
+                link.classList.add('active');
+            }
+        });
+
+        // Tutup menu mobile jika terbuka
+        if(window.innerWidth <= 768) {
+            document.getElementById('navLinks').classList.remove('show');
+        }
+
+        // Scroll ke atas
+        window.scrollTo(0, 0);
+    }
+
+    // Hamburger Menu Toggle
+    function toggleMenu() {
+        const nav = document.getElementById('navLinks');
+        nav.classList.toggle('show');
+    }
+
+    // Accordion Logic
+    function toggleAcc(header) {
+        const content = header.nextElementSibling;
+        const icon = header.querySelector('span');
+        
+        content.classList.toggle('open');
+        icon.innerText = content.classList.contains('open') ? '-' : '+';
+    }
+
+    // Mood Selector Logic
+    function setMood(mood, btn) {
+        // Reset buttons
+        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+
+        const msgDiv = document.getElementById('mood-message');
+        msgDiv.style.opacity = 0;
+
+        setTimeout(() => {
+            let message = "";
+            switch(mood) {
+                case 'sedih': message = "Ayo semangat! Sinau Basa Jawa bisa dadi hiburan sing nyenengake. ✨"; break;
+                case 'biasa': message = "Tetep fokus ya, ayo kita tambah ilmu dinten niki! 📚"; break;
+                case 'senang': message = "Manteb! Ati sing seneng nggawe materi gampang mlebu ing pikiran. 🌟"; break;
+            }
+            msgDiv.innerText = message;
+            msgDiv.style.opacity = 1;
+        }, 300);
+    }
+</script>
+
+</body>
+</html>
